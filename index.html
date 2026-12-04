@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drought BD &#x2014; Drought preparedness &amp; water planner for Bangladesh</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <h1 data-i18n="title">Drought BD</h1>
+    <p class="tagline" data-i18n="tagline">Drought preparedness &amp; water planner for Bangladesh</p>
+  </div>
+  <button id="lang-btn" class="btn lang" type="button">&#x9ac;&#x9be;&#x982;&#x9b2;&#x9be;</button>
+</header>
+
+<nav class="tabs" role="tablist">
+  <button class="tab-btn active" data-tab="overview" type="button" data-i18n="tabOverview">Overview</button>
+  <button class="tab-btn" data-tab="planner" type="button" data-i18n="tabPlanner">Water Planner</button>
+  <button class="tab-btn" data-tab="farm" type="button" data-i18n="tabFarm">Farm Guide</button>
+  <button class="tab-btn" data-tab="calendar" type="button" data-i18n="tabCalendar">Calendar</button>
+  <button class="tab-btn" data-tab="checklist" type="button" data-i18n="tabChecklist">Checklists</button>
+  <button class="tab-btn" data-tab="quiz" type="button" data-i18n="tabQuiz">Quiz</button>
+  <button class="tab-btn" data-tab="data" type="button" data-i18n="tabData">Data</button>
+</nav>
+
+<main>
+  <!-- Overview -->
+  <section id="tab-overview" class="tab-panel">
+    <h2 data-i18n="heroTitle">When the rain stops, preparation decides</h2>
+    <p data-i18n="heroText">The Barind Tract of north-west Bangladesh is the country&#x2019;s driest corner. This guide explains the facts, helps your household plan water storage and rainwater harvesting, and shows farmers the drought-tolerant crops that survive the dry weeks.</p>
+    <p><span id="month-risk" class="risk-badge risk-low">&#x2014;</span></p>
+    <p class="muted" data-i18n="riskNote">Typical seasonal pattern for Barind &#x2014; not a forecast.</p>
+    <h2 data-i18n="factsTitle">Verified facts</h2>
+    <p class="muted" data-i18n="factsNote">Every fact below was checked against Banglapedia, Springer research papers and IRRI/BRRI releases (December 2026). Sources are shown on each card.</p>
+    <div id="facts-list" class="facts"></div>
+  </section>
+
+  <!-- Water planner -->
+  <section id="tab-planner" class="tab-panel" hidden>
+    <h2 data-i18n="plannerTitle">Household water planner</h2>
+    <p data-i18n="plannerText">Work out how much water your household needs to store, which tank size fits, and how much rainwater your roof can collect in a year. Figures are estimates &#x2014; edit them for your home.</p>
+    <form id="planner-form" novalidate>
+      <div class="field">
+        <label for="in-people" data-i18n="people">People in household</label>
+        <input id="in-people" type="number" min="1" max="30" step="1" value="4">
+      </div>
+      <div class="field">
+        <label for="in-lpp" data-i18n="lpp">Litres per person per day</label>
+        <input id="in-lpp" type="number" min="5" max="100" step="1" value="20">
+        <p class="hint" data-i18n="lppHint">20 L covers drinking, cooking and basic hygiene (WHO basic level).</p>
+      </div>
+      <div class="field">
+        <label for="in-days" data-i18n="days">Days of storage to plan for</label>
+        <input id="in-days" type="number" min="1" max="30" step="1" value="7">
+      </div>
+      <div class="field">
+        <label for="in-roof" data-i18n="roof">Roof area (sq ft)</label>
+        <input id="in-roof" type="number" min="0" max="10000" step="10" value="1000">
+      </div>
+      <div class="field">
+        <label for="in-rain" data-i18n="rainfall">Annual rainfall (mm)</label>
+        <input id="in-rain" type="number" min="500" max="4000" step="10" value="1650">
+        <p class="hint" data-i18n="rainfallHint">Barind typically gets 1,250&#x2013;2,000 mm a year. Edit for your area.</p>
+      </div>
+    </form>
+    <p id="planner-error" class="error" hidden data-i18n="invalid">Please enter a valid value.</p>
+    <div class="results">
+      <div class="result"><span data-i18n="dailyNeed">Daily need</span><strong id="out-daily">&#x2014;</strong></div>
+      <div class="result"><span data-i18n="storageNeed">Storage needed</span><strong id="out-storage">&#x2014;</strong></div>
+      <div class="result"><span data-i18n="tank">Recommended tank</span><strong id="out-tank">&#x2014;</strong></div>
+      <div class="result"><span data-i18n="daysCovered">Days covered by this tank</span><strong id="out-covered">&#x2014;</strong></div>
+      <div class="result"><span data-i18n="harvestAnnual">Estimated annual harvest</span><strong id="out-annual">&#x2014;</strong></div>
+      <div class="result"><span data-i18n="monsoonShare">Monsoon share (Jun&#x2013;Sep)</span><strong id="out-monsoon">&#x2014;</strong></div>
+    </div>
+    <h3 data-i18n="harvestTitle">Rainwater your roof can collect</h3>
+    <p class="muted" data-i18n="harvestText">Estimate using a typical Barind monthly pattern (about 80% of rain falls June&#x2013;October) and a runoff factor of 0.8 for a metal or tile roof.</p>
+    <div id="harvest-table" class="table-wrap"></div>
+  </section>
+
+  <!-- Farm guide -->
+  <section id="tab-farm" class="tab-panel" hidden>
+    <h2 data-i18n="farmTitle">Drought-tolerant rice varieties</h2>
+    <p data-i18n="farmText">Released by BRRI for the drought-prone north-west. Yields are trial averages &#x2014; your field may differ.</p>
+    <div id="variety-list" class="grid"></div>
+    <h2 data-i18n="cropsTitle">Low-water crops for dry land</h2>
+    <div id="crop-list" class="grid"></div>
+    <h2 data-i18n="practicesTitle">Water-saving farm practices</h2>
+    <div id="practice-list" class="grid"></div>
+  </section>
+
+  <!-- Calendar -->
+  <section id="tab-calendar" class="tab-panel" hidden>
+    <h2 data-i18n="calTitle">Month-by-month drought calendar</h2>
+    <p data-i18n="calText">Typical seasonal risk for the Barind Tract. Actual conditions vary year to year &#x2014; this is a planning guide, not a forecast.</p>
+    <div id="calendar-list" class="calendar"></div>
+  </section>
+
+  <!-- Checklists -->
+  <section id="tab-checklist" class="tab-panel" hidden>
+    <h2 data-i18n="checkHousehold">Household checklist</h2>
+    <p id="household-progress" class="progress">0 / 8</p>
+    <div id="household-list" class="checklist"></div>
+    <h2 data-i18n="checkFarm">Farm checklist</h2>
+    <p id="farm-progress" class="progress">0 / 8</p>
+    <div id="farm-list" class="checklist"></div>
+  </section>
+
+  <!-- Quiz -->
+  <section id="tab-quiz" class="tab-panel" hidden>
+    <h2 data-i18n="quizTitle">Drought quiz</h2>
+    <p data-i18n="quizText">8 questions from the facts in this guide. Your best score is saved on this device.</p>
+    <p id="quiz-best" class="progress">Best score: &#x2014;</p>
+    <div id="quiz-box"></div>
+  </section>
+
+  <!-- Data -->
+  <section id="tab-data" class="tab-panel" hidden>
+    <h2 data-i18n="dataTitle">Your data</h2>
+    <p data-i18n="dataText">Everything is stored only in this browser. Export a backup, import it on another device, or erase it all.</p>
+    <div class="data-actions">
+      <button id="export-btn" class="btn" type="button" data-i18n="exportBtn">Export JSON</button>
+      <label class="btn file-btn"><span data-i18n="importBtn">Import JSON</span><input id="import-file" type="file" accept="application/json" hidden></label>
+      <button id="erase-btn" class="btn danger" type="button" data-i18n="eraseBtn">Erase all data</button>
+    </div>
+    <p id="data-msg" class="msg" hidden></p>
+  </section>
+</main>
+
+<footer>
+  <p data-i18n="footerNote">Educational guide only &#x2014; not a weather forecast, not farming advice for a specific field, and not a substitute for your Upazila Agriculture Office. Emergency: 999.</p>
+</footer>
+
+<script src="js/logic.js"></script>
+<script src="js/data.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
